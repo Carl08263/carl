@@ -1,22 +1,93 @@
 
-<section class="signup" id="signup">
-    <h2>Join the Luxe Community</h2>
-    <p>Create your account and discover our exclusive ring collection.</p>
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-    <form id="signupForm">
-        <input type="text" id="name"
-            placeholder="Full Name" required>
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile
+} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-        <input type="email" id="email"
-            placeholder="Email Address" required>
+import {
+    getFirestore,
+    doc,
+    setDoc,
+    serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-        <input type="password" id="password"
-            placeholder="Create Password" minlength="6" required>
+// YOUR FIREBASE CONFIGURATION
+const firebaseConfig = {
+    apiKey: "AIzaSyD64INVYtfAUo8SRdGrf8S_X5FUVLr7kFE",
+    authDomain: "ogbog-7e880.firebaseapp.com",
+    projectId: "ogbog-7e880",
+    storageBucket: "ogbog-7e880.firebasestorage.app",
+    messagingSenderId: "608088867499",
+    appId: "1:608088867499:web:db72005f44c2e4c5726dee",
+    measurementId: "G-3SF9DZL9C9"
+};
 
-        <button type="submit" class="btn">
-            Create Account
-        </button>
-    </form>
+// INITIALIZE FIREBASE
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-    <p id="message"></p>
-</section>
+// SIGN UP FUNCTION
+const signupForm = document.getElementById("signupForm");
+const message = document.getElementById("message");
+
+signupForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    message.textContent = "Creating your account...";
+
+    try {
+        // CREATE FIREBASE ACCOUNT
+        const userCredential =
+            await createUserWithEmailAndPassword(
+                auth, email, password
+            );
+
+        const user = userCredential.user;
+
+        // SAVE CUSTOMER NAME
+        await updateProfile(user, {
+            displayName: name
+        });
+
+        // SAVE CUSTOMER DETAILS IN FIRESTORE
+        await setDoc(doc(db, "users", user.uid), {
+            name: name,
+            email: email,
+            createdAt: serverTimestamp()
+        });
+
+        message.textContent =
+            "Welcome to Luxe Rings, " + name +
+            "! Your account was created successfully.";
+
+        signupForm.reset();
+
+    } catch (error) {
+        console.error(error);
+
+        if (error.code === "auth/email-already-in-use") {
+            message.textContent =
+                "This email is already registered.";
+        } else if (error.code === "auth/weak-password") {
+            message.textContent =
+                "Please use a stronger password.";
+        } else if (error.code === "auth/invalid-email") {
+            message.textContent =
+                "Please enter a valid email address.";
+        } else {
+            message.textContent =
+                "Registration failed. Please try again.";
+        }
+    }
+});
