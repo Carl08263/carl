@@ -4,296 +4,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>LUXORA | Sign Up</title>
+<title>LUXORA | Luxury Jewelry</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#090909;color:white;font-family:Poppins,sans-serif}
+:root{--gold:#d4af37}
+
+header{
+padding:20px 8%;display:flex;justify-content:space-between;
+align-items:center;background:#050505;border-bottom:1px solid #302719
 }
+.logo{font:700 32px 'Playfair Display',serif;color:var(--gold);letter-spacing:5px}
+nav{display:flex;align-items:center;gap:15px}
+nav a{color:white;text-decoration:none;font-size:12px}
+nav a:hover{color:var(--gold)}
+.nav-btn{padding:10px 18px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;font-family:inherit}
+.nav-btn:hover{background:var(--gold);color:black}
 
-body {
-    font-family: 'Poppins', sans-serif;
-    background: #080808;
-    color: white;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
+.hero{
+min-height:600px;display:flex;align-items:center;padding:80px 10%;
+background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.25)),
+url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1600") center/cover
 }
+.hero-content{max-width:570px}
+.hero small{color:var(--gold);letter-spacing:4px}
+.hero h1{font:700 clamp(45px,6vw,72px) 'Playfair Display',serif;margin:20px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#ddd;line-height:1.9;margin-bottom:30px}
+.gold-btn{padding:14px 25px;background:var(--gold);color:#111;border:0;font-weight:600;cursor:pointer;letter-spacing:1px}
+.gold-btn:hover{background:#f1d58a}
 
-.container {
-    width: 100%;
-    max-width: 1050px;
-    min-height: 650px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: #111;
-    border: 1px solid #b89545;
-    box-shadow: 0 10px 50px rgba(0,0,0,.6);
+section{padding:75px 8%}
+.section-title{text-align:center;font:600 38px 'Playfair Display',serif;color:var(--gold);margin-bottom:40px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.product{background:#171717;text-align:center;padding-bottom:25px}
+.product img{width:100%;height:280px;object-fit:cover}
+.product h3{font:600 22px 'Playfair Display',serif;margin:20px 0 10px}
+.product p{color:var(--gold)}
+.about{text-align:center;background:#141414}
+.about p{max-width:700px;margin:auto;color:#bbb;line-height:2}
+footer{text-align:center;padding:40px;background:#050505;color:#999}
+footer .logo{margin-bottom:12px}
+
+/* AUTH POPUP */
+.modal{
+display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);
+z-index:100;justify-content:center;align-items:center;padding:20px
 }
-
-/* LEFT IMAGE */
-
-.left-section {
-    background:
-    linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.7)),
-    url("https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=1200")
-    center/cover;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 45px;
+.modal.show{display:flex}
+.auth-box{
+width:100%;max-width:430px;background:#111;border:1px solid var(--gold);
+padding:35px;position:relative;max-height:90vh;overflow-y:auto
 }
+.close{position:absolute;right:15px;top:10px;background:none;border:0;color:var(--gold);font-size:28px;cursor:pointer}
+.auth-logo{text-align:center;color:var(--gold);font:600 32px 'Playfair Display',serif;letter-spacing:5px}
+.subtitle{text-align:center;color:#999;font-size:11px;margin:8px 0 25px}
+.tabs{display:flex;border-bottom:1px solid #444;margin-bottom:25px}
+.tab{width:50%;padding:12px;background:none;border:0;color:#888;cursor:pointer;font-family:inherit}
+.tab.active{color:var(--gold);border-bottom:2px solid var(--gold)}
+.auth-box h2{text-align:center;font:600 26px 'Playfair Display',serif;margin-bottom:20px}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;color:var(--gold);font-size:11px;margin-bottom:7px}
+.form-group input{width:100%;padding:13px;background:#202020;color:white;border:1px solid #444;outline:none;font-family:inherit}
+.form-group input:focus{border-color:var(--gold)}
+.submit-btn{width:100%;padding:14px;background:var(--gold);color:black;border:0;font-weight:600;letter-spacing:2px;cursor:pointer}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+.message{text-align:center;color:var(--gold);font-size:12px;margin-top:12px;min-height:18px}
+.switch{text-align:center;color:#aaa;font-size:12px;margin-top:18px}
+.switch button{background:none;border:0;color:var(--gold);cursor:pointer;font:inherit}
+.hidden{display:none}
 
-.left-section h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 45px;
-    color: #e0bd70;
-    margin-bottom: 15px;
-}
-
-.left-section p {
-    font-size: 13px;
-    line-height: 1.8;
-    color: #eee;
-}
-
-/* RIGHT SECTION */
-
-.right-section {
-    padding: 50px 45px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.logo {
-    font-family: 'Playfair Display', serif;
-    color: #d4af37;
-    font-size: 42px;
-    letter-spacing: 6px;
-    text-align: center;
-}
-
-.tagline {
-    text-align: center;
-    color: #999;
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin: 8px 0 35px;
-}
-
-.heading {
-    font-family: 'Playfair Display', serif;
-    text-align: center;
-    font-size: 28px;
-    margin-bottom: 10px;
-}
-
-.description {
-    text-align: center;
-    font-size: 12px;
-    color: #aaa;
-    margin-bottom: 28px;
-}
-
-/* FORM */
-
-.form-group {
-    margin-bottom: 17px;
-}
-
-label {
-    display: block;
-    color: #d4af37;
-    font-size: 11px;
-    margin-bottom: 8px;
-    letter-spacing: 1px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    background: #1b1b1b;
-    border: 1px solid #444;
-    color: white;
-    outline: none;
-    font-family: 'Poppins', sans-serif;
-    transition: .3s;
-}
-
-input:focus {
-    border-color: #d4af37;
-}
-
-input::placeholder {
-    color: #777;
-}
-
-button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 12px;
-    border: none;
-    background: #d4af37;
-    color: #111;
-    font-weight: 600;
-    font-family: 'Poppins', sans-serif;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-button:hover {
-    background: #f0d58c;
-}
-
-.footer-text {
-    text-align: center;
-    font-size: 12px;
-    color: #aaa;
-    margin-top: 22px;
-}
-
-.footer-text a,
-.back-home {
-    color: #d4af37;
-    text-decoration: none;
-}
-
-.footer-text a:hover,
-.back-home:hover {
-    text-decoration: underline;
-}
-
-.back-home {
-    display: block;
-    text-align: center;
-    margin-top: 25px;
-    font-size: 12px;
-}
-
-/* MOBILE */
-
-@media(max-width: 750px) {
-    .container {
-        grid-template-columns: 1fr;
-    }
-
-    .left-section {
-        min-height: 250px;
-    }
-
-    .left-section h1 {
-        font-size: 32px;
-    }
-
-    .right-section {
-        padding: 35px 25px;
-    }
+@media(max-width:750px){
+header{flex-direction:column;gap:18px}
+nav{flex-wrap:wrap;justify-content:center}
+.products{grid-template-columns:1fr}
+.hero{padding:60px 7%}
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+<div class="logo">LUXORA</div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#collection">COLLECTION</a>
+<a href="#about">ABOUT</a>
+<button class="nav-btn" onclick="openAuth('signup')">SIGN UP</button>
+<button class="nav-btn" onclick="openAuth('signin')">SIGN IN</button>
+</nav>
+</header>
 
-    <!-- LEFT IMAGE -->
-    <div class="left-section">
-        <h1>Elegance That Lasts Forever.</h1>
-
-        <p>
-            Discover the beauty of timeless jewelry.
-            Every LUXORA piece is designed to celebrate
-            your elegance, confidence, and unforgettable moments.
-        </p>
-    </div>
-
-    <!-- SIGN UP FORM -->
-    <div class="right-section">
-
-        <div class="logo">LUXORA</div>
-
-        <p class="tagline">
-            TIMELESS LUXURY JEWELRY
-        </p>
-
-        <h2 class="heading">Create Your Account</h2>
-
-        <p class="description">
-            Join LUXORA and discover timeless elegance.
-        </p>
-
-        <form id="signupForm">
-
-            <div class="form-group">
-                <label for="signupName">FULL NAME</label>
-                <input
-                    type="text"
-                    id="signupName"
-                    placeholder="Enter your full name"
-                    required>
-            </div>
-
-            <div class="form-group">
-                <label for="signupEmail">EMAIL ADDRESS</label>
-                <input
-                    type="email"
-                    id="signupEmail"
-                    placeholder="Enter your email address"
-                    required>
-            </div>
-
-            <div class="form-group">
-                <label for="signupPassword">PASSWORD</label>
-                <input
-                    type="password"
-                    id="signupPassword"
-                    placeholder="Create your password"
-                    minlength="6"
-                    required>
-            </div>
-
-            <div class="form-group">
-                <label for="confirmPassword">CONFIRM PASSWORD</label>
-                <input
-                    type="password"
-                    id="confirmPassword"
-                    placeholder="Confirm your password"
-                    required>
-            </div>
-
-            <button type="submit" id="signupButton">
-                CREATE ACCOUNT
-            </button>
-
-            <p id="signupMessage"
-               style="text-align:center; margin-top:15px; font-size:12px; color:#d4af37;">
-            </p>
-
-        </form>
-
-        <p class="footer-text">
-            Already have an account?
-            <a href="signup.html?mode=signin">Sign In</a>
-        </p>
-
-        <a class="back-home"
-           href="https://sites.google.com/view/carl-jefferson-utbo/home">
-            ← BACK TO HOME
-        </a>
-
-    </div>
-
+<!-- HERO -->
+<div class="hero" id="home">
+<div class="hero-content">
+<small>THE ART OF TIMELESS BEAUTY</small>
+<h1>A Forever Kind of <span>Beautiful.</span></h1>
+<p>Discover exquisite jewelry crafted for those who appreciate elegance, sophistication, and unforgettable moments.</p>
+<button class="gold-btn" onclick="openAuth('signup')">JOIN LUXORA</button>
+</div>
 </div>
 
+<!-- COLLECTION -->
+<section id="collection">
+<h2 class="section-title">Featured Collection</h2>
+<div class="products">
+<div class="product">
+<img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700" alt="Diamond ring">
+<h3>Diamond Elegance</h3><p>$299</p>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700" alt="Gold jewelry">
+<h3>Golden Classic</h3><p>$199</p>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700" alt="Necklace">
+<h3>Timeless Beauty</h3><p>$249</p>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+<h2 class="section-title">Beauty in Every Detail</h2>
+<p>At LUXORA, we believe jewelry is more than an accessory. It is a symbol of elegance, confidence, and unforgettable memories. Discover a collection made for every special moment.</p>
+</section>
+
+<footer>
+<div class="logo">LUXORA</div>
+<p>Timeless Luxury. Unforgettable Beauty.</p>
+<p>© 2026 LUXORA. All Rights Reserved.</p>
+</footer>
+
+<!-- SIGN UP AND SIGN IN POPUP -->
+<div class="modal" id="authModal">
+<div class="auth-box">
+<button class="close" onclick="closeAuth()">×</button>
+<div class="auth-logo">LUXORA</div>
+<p class="subtitle">TIMELESS LUXURY JEWELRY</p>
+
+<div class="tabs">
+<button class="tab active" id="signupTab" onclick="switchTab('signup')">SIGN UP</button>
+<button class="tab" id="signinTab" onclick="switchTab('signin')">SIGN IN</button>
+</div>
+
+<!-- SIGN UP -->
+<form id="signupForm">
+<h2>Create Account</h2>
+<div class="form-group">
+<label>FULL NAME</label>
+<input type="text" id="signupName" placeholder="Your full name" required>
+</div>
+<div class="form-group">
+<label>EMAIL ADDRESS</label>
+<input type="email" id="signupEmail" placeholder="Your email address" required>
+</div>
+<div class="form-group">
+<label>PASSWORD</label>
+<input type="password" id="signupPassword" placeholder="At least 6 characters" minlength="6" required>
+</div>
+<div class="form-group">
+<label>CONFIRM PASSWORD</label>
+<input type="password" id="confirmPassword" placeholder="Confirm password" required>
+</div>
+<button type="submit" class="submit-btn" id="signupButton">CREATE ACCOUNT</button>
+<p class="message" id="signupMessage"></p>
+<p class="switch">Already have an account?
+<button type="button" onclick="switchTab('signin')">Sign In</button></p>
+</form>
+
+<!-- SIGN IN -->
+<form id="signinForm" class="hidden">
+<h2>Welcome Back</h2>
+<div class="form-group">
+<label>EMAIL ADDRESS</label>
+<input type="email" id="signinEmail" placeholder="Your email address" required>
+</div>
+<div class="form-group">
+<label>PASSWORD</label>
+<input type="password" id="signinPassword" placeholder="Your password" required>
+</div>
+<button type="submit" class="submit-btn" id="signinButton">SIGN IN</button>
+<p class="message" id="signinMessage"></p>
+<p class="switch">Don't have an account?
+<button type="button" onclick="switchTab('signup')">Sign Up</button></p>
+</form>
+</div>
+</div>
+
+<script>
+function openAuth(type){
+document.getElementById("authModal").classList.add("show");
+switchTab(type);
+}
+function closeAuth(){
+document.getElementById("authModal").classList.remove("show");
+}
+function switchTab(type){
+const isSignup = type === "signup";
+document.getElementById("signupForm").classList.toggle("hidden",!isSignup);
+document.getElementById("signinForm").classList.toggle("hidden",isSignup);
+document.getElementById("signupTab").classList.toggle("active",isSignup);
+document.getElementById("signinTab").classList.toggle("active",!isSignup);
+}
+document.getElementById("authModal").addEventListener("click",function(e){
+if(e.target===this)closeAuth();
+});
+</script>
+
+<!-- FIREBASE JAVASCRIPT -->
 <script type="module" src="script.js"></script>
 
 </body>
