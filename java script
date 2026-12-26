@@ -1,93 +1,77 @@
 
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    updateProfile
-} from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-import {
-    getFirestore,
-    doc,
-    setDoc,
-    serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
-// YOUR FIREBASE CONFIGURATION
+// LUXORA FIREBASE CONFIGURATION
 const firebaseConfig = {
-    apiKey: "AIzaSyD64INVYtfAUo8SRdGrf8S_X5FUVLr7kFE",
-    authDomain: "ogbog-7e880.firebaseapp.com",
-    projectId: "ogbog-7e880",
-    storageBucket: "ogbog-7e880.firebasestorage.app",
-    messagingSenderId: "608088867499",
-    appId: "1:608088867499:web:db72005f44c2e4c5726dee",
-    measurementId: "G-3SF9DZL9C9"
+  apiKey: "AIzaSyBwSixkt5zkbjo9aHICaf0CQ4Eqs0vZexc",
+  authDomain: "carl-utbo.firebaseapp.com",
+  projectId: "carl-utbo",
+  storageBucket: "carl-utbo.firebasestorage.app",
+  messagingSenderId: "204048210285",
+  appId: "1:204048210285:web:d9661afe6b8f7342dda264",
+  measurementId: "G-L2SYCPPX2H"
 };
 
 // INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
 
-// SIGN UP FUNCTION
-const signupForm = document.getElementById("signupForm");
-const message = document.getElementById("message");
+// SWITCH SIGN UP AND SIGN IN
+window.showForm = function(type) {
+  document.getElementById("signupForm").classList.toggle("active", type === "signup");
+  document.getElementById("signinForm").classList.toggle("active", type === "signin");
 
-signupForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  document.getElementById("signupTab").classList.toggle("active", type === "signup");
+  document.getElementById("signinTab").classList.toggle("active", type === "signin");
+};
 
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+// CREATE ACCOUNT
+document.getElementById("signupForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
 
-    message.textContent = "Creating your account...";
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
 
-    try {
-        // CREATE FIREBASE ACCOUNT
-        const userCredential =
-            await createUserWithEmailAndPassword(
-                auth, email, password
-            );
+  const message = document.getElementById("signupMessage");
 
-        const user = userCredential.user;
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
 
-        // SAVE CUSTOMER NAME
-        await updateProfile(user, {
-            displayName: name
-        });
+    await updateProfile(result.user, {
+      displayName: name
+    });
 
-        // SAVE CUSTOMER DETAILS IN FIRESTORE
-        await setDoc(doc(db, "users", user.uid), {
-            name: name,
-            email: email,
-            createdAt: serverTimestamp()
-        });
+    message.textContent = "Welcome to LUXORA! Your account has been created.";
+    this.reset();
 
-        message.textContent =
-            "Welcome to Luxe Rings, " + name +
-            "! Your account was created successfully.";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
 
-        signupForm.reset();
+// SIGN IN
+document.getElementById("signinForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
 
-    } catch (error) {
-        console.error(error);
+  const email = document.getElementById("signinEmail").value.trim();
+  const password = document.getElementById("signinPassword").value;
 
-        if (error.code === "auth/email-already-in-use") {
-            message.textContent =
-                "This email is already registered.";
-        } else if (error.code === "auth/weak-password") {
-            message.textContent =
-                "Please use a stronger password.";
-        } else if (error.code === "auth/invalid-email") {
-            message.textContent =
-                "Please enter a valid email address.";
-        } else {
-            message.textContent =
-                "Registration failed. Please try again.";
-        }
-    }
+  const message = document.getElementById("signinMessage");
+
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+
+    message.textContent = "Welcome back, " + (result.user.displayName || "Customer") + "!";
+
+  } catch (error) {
+    message.textContent = "Sign in failed: " + error.message;
+  }
 });
