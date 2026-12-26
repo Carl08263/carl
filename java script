@@ -4,11 +4,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebas
 import {
   getAuth,
   createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
   updateProfile
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-// LUXORA FIREBASE CONFIGURATION
 const firebaseConfig = {
   apiKey: "AIzaSyBwSixkt5zkbjo9aHICaf0CQ4Eqs0vZexc",
   authDomain: "carl-utbo.firebaseapp.com",
@@ -19,59 +17,33 @@ const firebaseConfig = {
   measurementId: "G-L2SYCPPX2H"
 };
 
-// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// SWITCH SIGN UP AND SIGN IN
-window.showForm = function(type) {
-  document.getElementById("signupForm").classList.toggle("active", type === "signup");
-  document.getElementById("signinForm").classList.toggle("active", type === "signin");
-
-  document.getElementById("signupTab").classList.toggle("active", type === "signup");
-  document.getElementById("signinTab").classList.toggle("active", type === "signin");
-};
-
-// CREATE ACCOUNT
 document.getElementById("signupForm").addEventListener("submit", async function(e) {
   e.preventDefault();
 
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("signupEmail").value.trim();
   const password = document.getElementById("signupPassword").value;
-
   const message = document.getElementById("signupMessage");
 
   try {
-    const result = await createUserWithEmailAndPassword(auth, email, password);
+    message.textContent = "Creating account...";
+
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
 
     await updateProfile(result.user, {
       displayName: name
     });
 
-    message.textContent = "Welcome to LUXORA! Your account has been created.";
+    message.textContent = "Congratulations! Your LUXORA account is registered.";
+
     this.reset();
 
   } catch (error) {
     message.textContent = error.message;
-  }
-});
-
-// SIGN IN
-document.getElementById("signinForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const email = document.getElementById("signinEmail").value.trim();
-  const password = document.getElementById("signinPassword").value;
-
-  const message = document.getElementById("signinMessage");
-
-  try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
-
-    message.textContent = "Welcome back, " + (result.user.displayName || "Customer") + "!";
-
-  } catch (error) {
-    message.textContent = "Sign in failed: " + error.message;
   }
 });
