@@ -4,6 +4,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebas
 import {
   getAuth,
   createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
   updateProfile
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
@@ -20,7 +21,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-document.getElementById("signupForm").addEventListener("submit", async function(e) {
+// SIGN UP
+document.getElementById("signupForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const name = document.getElementById("name").value.trim();
@@ -29,19 +31,36 @@ document.getElementById("signupForm").addEventListener("submit", async function(
   const message = document.getElementById("signupMessage");
 
   try {
-    message.textContent = "Creating account...";
-
     const result = await createUserWithEmailAndPassword(
       auth, email, password
     );
 
-    await updateProfile(result.user, {
-      displayName: name
-    });
+    await updateProfile(result.user, { displayName: name });
 
-    message.textContent = "Congratulations! Your LUXORA account is registered.";
+    message.textContent = "Welcome to LUXORA! Account created successfully.";
+    e.target.reset();
 
-    this.reset();
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+// SIGN IN
+document.getElementById("signinForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("signinEmail").value.trim();
+  const password = document.getElementById("signinPassword").value;
+  const message = document.getElementById("signinMessage");
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+
+    message.textContent = "Login successful! Welcome to LUXORA.";
+
+    setTimeout(() => {
+      window.location.href = "/";
+    }, 1500);
 
   } catch (error) {
     message.textContent = error.message;
