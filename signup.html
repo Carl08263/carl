@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXORA | Create Your Account</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #111;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 1000px;
+    max-width: 100%;
+    min-height: 650px;
+    display: flex;
+    background: #f8f4ec;
+    overflow: hidden;
+    box-shadow: 0 20px 60px #0008;
+}
+
+.image-side {
+    width: 50%;
+    background:
+    linear-gradient(#0005,#0009),
+    url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1000&q=85')
+    center/cover;
+    display: flex;
+    align-items: end;
+    padding: 45px;
+    color: white;
+}
+
+.image-side h1 {
+    font: 48px 'Playfair Display';
+    color: #e3c17c;
+    margin-bottom: 15px;
+}
+
+.image-side p {
+    font-size: 13px;
+    line-height: 2;
+}
+
+.form-side {
+    width: 50%;
+    padding: 45px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo {
+    font: 40px 'Playfair Display';
+    color: #b18b49;
+    text-align: center;
+    letter-spacing: 5px;
+}
+
+.tagline {
+    font-size: 10px;
+    text-align: center;
+    letter-spacing: 3px;
+    color: #777;
+    margin: 8px 0 30px;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabs button {
+    width: 50%;
+    padding: 13px;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    color: #a47b34;
+    border-bottom: 2px solid #b18b49;
+}
+
+.form {
+    display: none;
+}
+
+.form.active {
+    display: block;
+}
+
+.form h2 {
+    font: 30px 'Playfair Display';
+    color: #171511;
+    margin-bottom: 8px;
+}
+
+.description {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 22px;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.field input {
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    border: 1px solid #d8d0c1;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.field input:focus {
+    border-color: #b18b49;
+}
+
+.submit {
+    width: 100%;
+    padding: 15px;
+    background: #171511;
+    color: #e3c17c;
+    border: none;
+    font-family: inherit;
+    letter-spacing: 2px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: .3s;
+}
+
+.submit:hover {
+    background: #b18b49;
+    color: white;
+}
+
+.submit:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.message {
+    font-size: 12px;
+    color: #a47b34;
+    margin-top: 15px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.back {
+    text-align: center;
+    color: #777;
+    font-size: 11px;
+    text-decoration: none;
+    margin-top: 25px;
+}
+
+.back:hover {
+    color: #a47b34;
+}
+
+@media(max-width:750px) {
+    .container {
+        max-width: 450px;
+    }
+
+    .image-side {
+        display: none;
+    }
+
+    .form-side {
+        width: 100%;
+        padding: 40px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="image-side">
+        <div>
+            <h1>Elegance<br>That Lasts Forever.</h1>
+            <p>
+                Discover the beauty of timeless jewelry.
+                Become part of the LUXORA experience and
+                celebrate every precious moment.
+            </p>
+        </div>
+    </div>
+
+    <div class="form-side">
+
+        <div class="logo">LUXORA</div>
+        <p class="tagline">THE ART OF FINE JEWELRY</p>
+
+        <div class="tabs">
+            <button type="button" id="signupTab" class="active"
+            onclick="showForm('signup')">SIGN UP</button>
+
+            <button type="button" id="signinTab"
+            onclick="showForm('signin')">SIGN IN</button>
+        </div>
+
+        <!-- SIGN UP FORM -->
+
+        <form class="form active" id="signupForm">
+
+            <h2>Create Account</h2>
+            <p class="description">
+                Join LUXORA and discover timeless elegance.
+            </p>
+
+            <div class="field">
+                <label>FULL NAME</label>
+                <input type="text" id="name"
+                placeholder="Enter your full name" required>
+            </div>
+
+            <div class="field">
+                <label>EMAIL ADDRESS</label>
+                <input type="email" id="signupEmail"
+                placeholder="Enter your email" required>
+            </div>
+
+            <div class="field">
+                <label>PASSWORD</label>
+                <input type="password" id="signupPassword"
+                placeholder="Minimum 6 characters"
+                minlength="6" required>
+            </div>
+
+            <button class="submit" type="submit" id="signupButton">
+                CREATE ACCOUNT
+            </button>
+
+            <p class="message" id="signupMessage" aria-live="polite"></p>
+
+        </form>
+
+        <!-- SIGN IN FORM -->
+
+        <form class="form" id="signinForm">
+
+            <h2>Welcome Back</h2>
+            <p class="description">
+                Sign in to continue your LUXORA experience.
+            </p>
+
+            <div class="field">
+                <label>EMAIL ADDRESS</label>
+                <input type="email" id="signinEmail"
+                placeholder="Enter your email" required>
+            </div>
+
+            <div class="field">
+                <label>PASSWORD</label>
+                <input type="password" id="signinPassword"
+                placeholder="Enter your password" required>
+            </div>
+
+            <button class="submit" type="submit" id="signinButton">
+                SIGN IN
+            </button>
+
+            <p class="message" id="signinMessage" aria-live="polite"></p>
+
+        </form>
+
+        <a href="/" class="back">
+            ← BACK TO LUXORA HOMEPAGE
+        </a>
+
+    </div>
+</div>
+
+<script>
+function showForm(type) {
+    document.getElementById("signupForm")
+    .classList.toggle("active", type === "signup");
+
+    document.getElementById("signinForm")
+    .classList.toggle("active", type === "signin");
+
+    document.getElementById("signupTab")
+    .classList.toggle("active", type === "signup");
+
+    document.getElementById("signinTab")
+    .classList.toggle("active", type === "signin");
+}
+</script>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    updateProfile
+} from
+"https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBwSixkt5zkbjo9aHICaf0CQ4Eqs0vZexc",
+    authDomain: "carl-utbo.firebaseapp.com",
+    projectId: "carl-utbo",
+    storageBucket: "carl-utbo.firebasestorage.app",
+    messagingSenderId: "204048210285",
+    appId: "1:204048210285:web:d9661afe6b8f7342dda264",
+    measurementId: "G-L2SYCPPX2H"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// CREATE ACCOUNT
+
+document.getElementById("signupForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+
+    const message = document.getElementById("signupMessage");
+    const button = document.getElementById("signupButton");
+
+    button.disabled = true;
+    message.textContent = "Creating your account...";
+
+    try {
+
+        const result = await createUserWithEmailAndPassword(
+            auth, email, password
+        );
+
+        await updateProfile(result.user, {
+            displayName: name
+        });
+
+        message.textContent =
+        "Welcome to LUXORA! Your account has been created successfully.";
+
+        this.reset();
+
+    } catch(error) {
+
+        const errors = {
+            "auth/email-already-in-use": "This email is already registered.",
+            "auth/invalid-email": "Please enter a valid email address.",
+            "auth/weak-password": "Your password is too weak.",
+            "auth/network-request-failed": "Check your internet connection."
+        };
+
+        message.textContent =
+        errors[error.code] || error.message;
+
+    } finally {
+        button.disabled = false;
+    }
+});
+
+// SIGN IN
+
+document.getElementById("signinForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("signinEmail").value.trim();
+    const password = document.getElementById("signinPassword").value;
+
+    const message = document.getElementById("signinMessage");
+    const button = document.getElementById("signinButton");
+
+    button.disabled = true;
+    message.textContent = "Signing in...";
+
+    try {
+
+        const result = await signInWithEmailAndPassword(
+            auth, email, password
+        );
+
+        message.textContent =
+        "Welcome back, " +
+        (result.user.displayName || "Customer") + "!";
+
+        setTimeout(() => {
+            window.location.href = "/";
+        }, 1500);
+
+    } catch(error) {
+
+        const errors = {
+            "auth/invalid-credential": "Incorrect email or password.",
+            "auth/user-not-found": "Account not found.",
+            "auth/wrong-password": "Incorrect password.",
+            "auth/invalid-email": "Please enter a valid email.",
+            "auth/network-request-failed": "Check your internet connection."
+        };
+
+        message.textContent =
+        errors[error.code] || error.message;
+
+    } finally {
+        button.disabled = false;
+    }
+});
+
+</script>
+
+</body>
+</html>
