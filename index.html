@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LUXORA | Sign Up</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080808;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #111;
+    border: 1px solid #b89545;
+    box-shadow: 0 10px 50px rgba(0,0,0,.6);
+}
+
+/* LEFT IMAGE */
+
+.left-section {
+    background:
+    linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.7)),
+    url("https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=1200")
+    center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 45px;
+}
+
+.left-section h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    color: #e0bd70;
+    margin-bottom: 15px;
+}
+
+.left-section p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #eee;
+}
+
+/* RIGHT SECTION */
+
+.right-section {
+    padding: 50px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: #d4af37;
+    font-size: 42px;
+    letter-spacing: 6px;
+    text-align: center;
+}
+
+.tagline {
+    text-align: center;
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin: 8px 0 35px;
+}
+
+.heading {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.description {
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 28px;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    color: #d4af37;
+    font-size: 11px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    background: #1b1b1b;
+    border: 1px solid #444;
+    color: white;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    transition: .3s;
+}
+
+input:focus {
+    border-color: #d4af37;
+}
+
+input::placeholder {
+    color: #777;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border: none;
+    background: #d4af37;
+    color: #111;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #f0d58c;
+}
+
+.footer-text {
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 22px;
+}
+
+.footer-text a,
+.back-home {
+    color: #d4af37;
+    text-decoration: none;
+}
+
+.footer-text a:hover,
+.back-home:hover {
+    text-decoration: underline;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .left-section {
+        min-height: 250px;
+    }
+
+    .left-section h1 {
+        font-size: 32px;
+    }
+
+    .right-section {
+        padding: 35px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT IMAGE -->
+    <div class="left-section">
+        <h1>Elegance That Lasts Forever.</h1>
+
+        <p>
+            Discover the beauty of timeless jewelry.
+            Every LUXORA piece is designed to celebrate
+            your elegance, confidence, and unforgettable moments.
+        </p>
+    </div>
+
+    <!-- SIGN UP FORM -->
+    <div class="right-section">
+
+        <div class="logo">LUXORA</div>
+
+        <p class="tagline">
+            TIMELESS LUXURY JEWELRY
+        </p>
+
+        <h2 class="heading">Create Your Account</h2>
+
+        <p class="description">
+            Join LUXORA and discover timeless elegance.
+        </p>
+
+        <form id="signupForm">
+
+            <div class="form-group">
+                <label for="signupName">FULL NAME</label>
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Enter your full name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="signupEmail">EMAIL ADDRESS</label>
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Enter your email address"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="signupPassword">PASSWORD</label>
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Create your password"
+                    minlength="6"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">CONFIRM PASSWORD</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    required>
+            </div>
+
+            <button type="submit" id="signupButton">
+                CREATE ACCOUNT
+            </button>
+
+            <p id="signupMessage"
+               style="text-align:center; margin-top:15px; font-size:12px; color:#d4af37;">
+            </p>
+
+        </form>
+
+        <p class="footer-text">
+            Already have an account?
+            <a href="signup.html?mode=signin">Sign In</a>
+        </p>
+
+        <a class="back-home"
+           href="https://sites.google.com/view/carl-jefferson-utbo/home">
+            ← BACK TO HOME
+        </a>
+
+    </div>
+
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
